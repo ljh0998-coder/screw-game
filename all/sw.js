@@ -1,5 +1,5 @@
 // 인터넷이 없어도 열리게 저장해 둔다. 인터넷이 되면 늘 새 버전을 먼저 받는다
-const CACHE = 'screw-all-6c9a37ab74', ALL = new URL('all/', location.href).pathname;
+const CACHE = 'screw-all-cb600abed8', ALL = new URL('all/', location.href).pathname;
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-mask.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 // 같은 주소(아이디.github.io)의 다른 사이트 것은 건드리지 않는다
